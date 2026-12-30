@@ -55,6 +55,13 @@ An abstract ModelAdmin which will include deleted objects in its listing and ena
     class MyModelAdmin(PermanentModelAdmin):
         pass
 
+Mixins that override ``get_queryset()`` must come before ``PermanentModelAdmin``, otherwise they are silently ignored:
+
+.. code-block:: python
+
+    class MyModelAdmin(MyMixin, PermanentModelAdmin):
+        pass
+
 PermanentModelListFilter
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
