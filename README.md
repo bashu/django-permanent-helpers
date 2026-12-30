@@ -5,7 +5,7 @@
 [![Django versions](https://img.shields.io/pypi/djversions/django-permanent-helpers.svg)](https://pypi.python.org/pypi/django-permanent-helpers/)
 [![Tests](https://github.com/bashu/django-permanent-helpers/actions/workflows/test.yml/badge.svg)](https://github.com/bashu/django-permanent-helpers/actions/workflows/test.yml)
 
-Django admin helper classes for [django-permanent](https://github.com/meteozond/django-permanent) models.
+django-permanent-helpers makes it easier to work with admin pages of [django-permanent](https://github.com/meteozond/django-permanent) models.
 
 Authored by [Basil Shubin](http://github.com/bashu) (who is available for freelance/contract work), inspired by [django-taggit-helpers](https://github.com/mfcovington/django-taggit-helpers)
 
