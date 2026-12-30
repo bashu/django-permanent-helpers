@@ -5,8 +5,8 @@
 | Name                                           |    Stmts |     Miss |    Cover |   Missing |
 |----------------------------------------------- | -------: | -------: | -------: | --------: |
 | src/django\_permanent\_helpers/\_\_init\_\_.py |        0 |        0 |     100% |           |
-| src/django\_permanent\_helpers/admin.py        |       61 |        0 |     100% |           |
-| **TOTAL**                                      |   **61** |    **0** | **100%** |           |
+| src/django\_permanent\_helpers/admin.py        |       67 |        0 |     100% |           |
+| **TOTAL**                                      |   **67** |    **0** | **100%** |           |
 
 
 ## Setup coverage badge
