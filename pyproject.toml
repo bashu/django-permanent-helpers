@@ -4,7 +4,7 @@ requires = [ "hatch-fancy-pypi-readme>=24.1", "hatchling>=1.27" ]
 
 [project]
 name = "django-permanent-helpers"
-version = "2.1.2"
+version = "2.1.3"
 description = "django admin helper classes for django-permanent models"
 license = "MIT"
 license-files = [ "AUTHORS", "LICENSE" ]
@@ -51,8 +51,8 @@ dev = [
 ]
 
 [tool.hatch]
-metadata.hooks.fancy-pypi-readme.content-type = "text/x-rst"
-metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.rst" }, { text = "\n" }, { path = "CHANGES.rst" } ]
+metadata.hooks.fancy-pypi-readme.content-type = "text/markdown"
+metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.md" }, { text = "\n" }, { path = "CHANGES.md" } ]
 # compiled translations are git-ignored, so hatch must be told to ship them
 build.artifacts = [ "src/django_permanent_helpers/locale/**/*.mo" ]
 
