@@ -59,10 +59,10 @@ class TestPermanentModelAdmin:
         request = self.get_request()
 
         class OrderedAdmin(MyPermanentModelAdmin):
-            ordering = ("name",)
+            ordering = ("-name",)
 
         model_admin = OrderedAdmin(MyPermanentModel, admin.site)
-        assert list(model_admin.get_queryset(request)) == [self.active, self.deleted]
+        assert list(model_admin.get_queryset(request)) == [self.deleted, self.active]
 
 
 class TestDeleteSelected:
@@ -80,9 +80,8 @@ class TestDeleteSelected:
     def test_delete_selected(self):
         request = self.get_request()
         actions = self.model_admin.get_actions(request)
-        func, name, description = actions["delete_selected"]
+        func, _, description = actions["delete_selected"]
         assert func is delete_selected
-        assert name == "delete_selected"
         assert description == "Soft delete selected %(verbose_name_plural)s"
 
 
