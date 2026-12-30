@@ -11,6 +11,7 @@ from django.template.response import TemplateResponse
 from django.utils.translation import gettext_lazy as _
 
 from django_permanent import settings as permanent_settings
+from django_permanent.models import PermanentModel
 
 
 @admin.action(description=_("Restore selected %(verbose_name_plural)s"))
@@ -76,7 +77,7 @@ class PermanentModelAdmin(admin.ModelAdmin):
 
     def get_actions(self, request):
         actions = super().get_actions(request)
-        if "delete_selected" in actions:
+        if "delete_selected" in actions and issubclass(self.model, PermanentModel):
             actions["delete_selected"] = (
                 delete_selected,
                 "delete_selected",
