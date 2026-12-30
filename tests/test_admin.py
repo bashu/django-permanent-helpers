@@ -64,6 +64,25 @@ class TestPermanentModelAdmin:
         model_admin = OrderedAdmin(MyPermanentModel, admin.site)
         assert list(model_admin.get_queryset(request)) == [self.deleted, self.active]
 
+    def test_autocomplete_excludes_deleted(self, client):
+        client.force_login(self.user)
+        response = client.get(
+            reverse("admin:autocomplete"),
+            {
+                "app_label": "tests",
+                "model_name": "removabledepended",
+                "field_name": "dependence",
+            },
+        )
+        assert [item["id"] for item in response.json()["results"]] == [
+            str(self.active.pk),
+        ]
+
+    def test_changelist_search_includes_deleted(self, client):
+        client.force_login(self.user)
+        response = client.get(reverse(CHANGELIST_URL), {"q": "deleted"})
+        assert list(response.context["cl"].result_list) == [self.deleted]
+
 
 class TestDeleteSelected:
     @pytest.fixture(autouse=True)

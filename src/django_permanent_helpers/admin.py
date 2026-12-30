@@ -107,6 +107,16 @@ class PermanentModelAdmin(admin.ModelAdmin):
             qs = qs.order_by(*ordering)
         return qs
 
+    def get_search_results(self, request, queryset, search_term):
+        # Related fields validate the choice against the default manager,
+        # so autocomplete must not offer objects hidden by it.
+        match = request.resolver_match
+        if match and match.url_name == "autocomplete":
+            queryset = queryset.filter(
+                pk__in=self.model._default_manager.all(),  # noqa: SLF001
+            )
+        return super().get_search_results(request, queryset, search_term)
+
 
 class PermanentModelListFilter(admin.SimpleListFilter):
     title = _("deleted")
