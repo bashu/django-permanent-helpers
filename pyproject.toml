@@ -4,7 +4,7 @@ requires = [ "hatch-fancy-pypi-readme>=24.1", "hatchling>=1.27" ]
 
 [project]
 name = "django-permanent-helpers"
-version = "2.1.2"
+version = "2.1.3"
 description = "django admin helper classes for django-permanent models"
 license = "MIT"
 license-files = [ "AUTHORS", "LICENSE" ]
