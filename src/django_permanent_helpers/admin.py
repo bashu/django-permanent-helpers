@@ -14,7 +14,10 @@ from django_permanent import settings as permanent_settings
 from django_permanent.models import PermanentModel
 
 
-@admin.action(description=_("Restore selected %(verbose_name_plural)s"))
+@admin.action(
+    permissions=["delete"],
+    description=_("Restore selected %(verbose_name_plural)s"),
+)
 def restore_selected(modeladmin, request, queryset):
     opts = modeladmin.model._meta  # noqa: SLF001
     app_label = opts.app_label
@@ -25,7 +28,12 @@ def restore_selected(modeladmin, request, queryset):
 
     assert hasattr(queryset, "restore")
 
-    if request.POST.get("post"):
+    # The changelist also shows active objects, there is nothing to restore in them
+    queryset = queryset.exclude(
+        **{permanent_settings.FIELD: permanent_settings.FIELD_DEFAULT},
+    )
+
+    if request.POST.get("post") or not queryset:
         n = queryset.count()
         if n:
             for obj in queryset:

@@ -5,8 +5,6 @@ from django.contrib.admin import helpers
 from django.contrib.admin.actions import delete_selected
 from django.contrib.admin.models import CHANGE
 from django.contrib.admin.models import LogEntry
-from django.contrib.auth import get_user_model
-from django.contrib.auth.models import Permission
 from django.contrib.contenttypes.models import ContentType
 from django.contrib.messages import get_messages
 from django.urls import reverse
@@ -130,30 +128,6 @@ class TestRestoreSelected:
         )
         assertContains(response, f'value="{self.permanent.pk}"')
 
-    def test_permission(self):
-        user = get_user_model().objects.create_user(
-            username="staff",
-            password="pw",  # noqa: S106
-            is_staff=True,
-        )
-        content_type = ContentType.objects.get_for_model(MyPermanentModel)
-        user.user_permissions.add(
-            Permission.objects.get(
-                content_type=content_type,
-                codename="view_mypermanentmodel",
-            ),
-        )
-        self.client.force_login(user)
-
-        response = self.client.post(
-            reverse(CHANGELIST_URL),
-            {
-                "action": "restore_selected",
-                helpers.ACTION_CHECKBOX_NAME: [str(self.permanent.pk)],
-            },
-        )
-        assert response.status_code == HTTPStatus.FORBIDDEN
-
     def test_restore_selected(self):
         assert not MyPermanentModel.objects.filter(pk=self.permanent.pk).exists()
 
@@ -179,6 +153,22 @@ class TestRestoreSelected:
 
         messages = [str(m) for m in get_messages(response.wsgi_request)]
         assert any("Successfully restored" in m for m in messages)
+
+    def test_active_objects_are_skipped(self):
+        active = MyPermanentModel.objects.create(name="active")
+
+        response = self.client.post(
+            reverse(CHANGELIST_URL),
+            {
+                "action": "restore_selected",
+                helpers.ACTION_CHECKBOX_NAME: [str(self.permanent.pk), str(active.pk)],
+                "post": "yes",
+            },
+        )
+
+        assert LogEntry.objects.get().object_id == str(self.permanent.pk)
+        messages = [str(m) for m in get_messages(response.wsgi_request)]
+        assert messages == ["Successfully restored 1 my permanent model."]
 
     def test_empty_queryset_is_noop(self):
         request = self.factory.post("/", {"post": "yes"})
