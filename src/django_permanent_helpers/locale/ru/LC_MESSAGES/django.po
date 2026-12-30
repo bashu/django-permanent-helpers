@@ -23,7 +23,7 @@ msgstr ""
 #: django_permanent_helpers/admin.py:34
 #, python-format
 msgid "Successfully restored %(count)d %(items)s."
-msgstr ""
+msgstr "Успешно восстановлены %(count)d %(items)s."
 
 #: django_permanent_helpers/admin.py:45
 msgid "Are you sure?"
@@ -32,16 +32,16 @@ msgstr "Вы уверены?"
 #: django_permanent_helpers/admin.py:68
 #, python-format
 msgid "Restore selected %(verbose_name_plural)s"
-msgstr ""
+msgstr "Восстановить выбранные %(verbose_name_plural)s"
 
 #: django_permanent_helpers/admin.py:81
 #, python-format
 msgid "Soft delete selected %(verbose_name_plural)s"
-msgstr ""
+msgstr "Мягко удалить выбранные %(verbose_name_plural)s"
 
 #: django_permanent_helpers/admin.py:111
 msgid "deleted"
-msgstr ""
+msgstr "удалено"
 
 #: django_permanent_helpers/admin.py:116
 msgid "Yes"
@@ -54,7 +54,7 @@ msgstr "Нет"
 #: django_permanent_helpers/templates/django_permanent_helpers/restore_selected_confirmation.html:5
 #, python-format
 msgid "Are you sure you want to restore the selected %(objects_name)s?"
-msgstr ""
+msgstr "Вы уверены, что хотите восстановить выбранные %(objects_name)s?"
 
 #: django_permanent_helpers/templates/django_permanent_helpers/restore_selected_confirmation.html:14
 msgid "Yes, I'm sure"

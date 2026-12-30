@@ -1,6 +1,16 @@
 Changes
 -------
 
+2.1.2 (2026-12-30)
+~~~~~~~~~~~~~~~~~~
+
+* Fixed a server error in ``PermanentModelListFilter`` on invalid ``?deleted=`` values; they are now ignored.
+* Deleted objects are no longer offered in admin autocomplete.
+* "Restore selected" now skips objects that are not deleted.
+* "Restore selected" is now hidden from users without the delete permission.
+* "Soft delete selected" label is no longer shown for models without soft deletion.
+* Completed ru translation.
+
 2.1.1 (2026-11-13)
 ~~~~~~~~~~~~~~~~~~
 

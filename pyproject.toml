@@ -4,7 +4,7 @@ requires = [ "hatch-fancy-pypi-readme>=24.1", "hatchling>=1.27" ]
 
 [project]
 name = "django-permanent-helpers"
-version = "2.1.1"
+version = "2.1.2"
 description = "django admin helper classes for django-permanent models"
 license = "MIT"
 license-files = [ "AUTHORS", "LICENSE" ]
@@ -40,14 +40,14 @@ urls.homepage = "https://github.com/bashu/django-permanent-helpers/"
 
 [dependency-groups]
 dev = [
-  "coverage==7.17.2",
+  "coverage==7.18.1",
   "django-upgrade==1.33.0",
-  "djlint==1.49.10",
+  "djlint==1.54.20",
   "pre-commit==4.7.0",
   "pytest==9.2.0",
   "pytest-django==4.14.0",
   "pytest-sugar==1.1.1",
-  "ruff==0.17.4",
+  "ruff==0.17.8",
 ]
 
 [tool.hatch]

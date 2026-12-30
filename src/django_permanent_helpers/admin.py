@@ -11,9 +11,13 @@ from django.template.response import TemplateResponse
 from django.utils.translation import gettext_lazy as _
 
 from django_permanent import settings as permanent_settings
+from django_permanent.models import PermanentModel
 
 
-@admin.action(description=_("Restore selected %(verbose_name_plural)s"))
+@admin.action(
+    permissions=["delete"],
+    description=_("Restore selected %(verbose_name_plural)s"),
+)
 def restore_selected(modeladmin, request, queryset):
     opts = modeladmin.model._meta  # noqa: SLF001
     app_label = opts.app_label
@@ -24,7 +28,12 @@ def restore_selected(modeladmin, request, queryset):
 
     assert hasattr(queryset, "restore")
 
-    if request.POST.get("post"):
+    # The changelist also shows active objects, there is nothing to restore in them
+    queryset = queryset.exclude(
+        **{permanent_settings.FIELD: permanent_settings.FIELD_DEFAULT},
+    )
+
+    if request.POST.get("post") or not queryset:
         n = queryset.count()
         if n:
             for obj in queryset:
@@ -76,7 +85,7 @@ class PermanentModelAdmin(admin.ModelAdmin):
 
     def get_actions(self, request):
         actions = super().get_actions(request)
-        if "delete_selected" in actions:
+        if "delete_selected" in actions and issubclass(self.model, PermanentModel):
             actions["delete_selected"] = (
                 delete_selected,
                 "delete_selected",
@@ -107,6 +116,16 @@ class PermanentModelAdmin(admin.ModelAdmin):
             qs = qs.order_by(*ordering)
         return qs
 
+    def get_search_results(self, request, queryset, search_term):
+        # Related fields validate the choice against the default manager,
+        # so autocomplete must not offer objects hidden by it.
+        match = request.resolver_match
+        if match and match.url_name == "autocomplete":
+            queryset = queryset.filter(
+                pk__in=self.model._default_manager.all(),  # noqa: SLF001
+            )
+        return super().get_search_results(request, queryset, search_term)
+
 
 class PermanentModelListFilter(admin.SimpleListFilter):
     title = _("deleted")
@@ -119,8 +138,8 @@ class PermanentModelListFilter(admin.SimpleListFilter):
         )
 
     def queryset(self, request, queryset):
-        if self.value() is not None:
+        if self.value() in ("0", "1"):
             return queryset.filter(
-                ~Q(**{f"{permanent_settings.FIELD}__isnull": bool(int(self.value()))}),
+                ~Q(**{f"{permanent_settings.FIELD}__isnull": self.value() == "1"}),
             ).distinct()
         return queryset

@@ -10,6 +10,7 @@ from .models import RegularModel
 @admin.register(MyPermanentModel)
 class MyPermanentModelAdmin(PermanentModelAdmin):
     list_filter = (PermanentModelListFilter,)
+    search_fields = ("name",)
 
 
 # Registered with the plain admin to exercise the get_queryset() fallback
