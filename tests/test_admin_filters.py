@@ -53,3 +53,17 @@ class TestPermanentModelListFilter:
         qs = f.queryset(request, MyPermanentModel.all_objects.all())
         assert list(qs) == [self.active]
         assert self.deleted not in qs
+
+    @pytest.mark.parametrize("value", ["abc", ""])
+    def test_queryset_invalid_value_is_noop(self, value):
+        request = self.factory.get("/", {"deleted": value})
+        f = PermanentModelListFilter(
+            request,
+            {"deleted": [value]},
+            MyPermanentModel,
+            self.model_admin,
+        )
+        assert set(f.queryset(request, MyPermanentModel.all_objects.all())) == {
+            self.active,
+            self.deleted,
+        }

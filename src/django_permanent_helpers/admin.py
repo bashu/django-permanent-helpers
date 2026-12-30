@@ -119,8 +119,8 @@ class PermanentModelListFilter(admin.SimpleListFilter):
         )
 
     def queryset(self, request, queryset):
-        if self.value() is not None:
+        if self.value() in ("0", "1"):
             return queryset.filter(
-                ~Q(**{f"{permanent_settings.FIELD}__isnull": bool(int(self.value()))}),
+                ~Q(**{f"{permanent_settings.FIELD}__isnull": self.value() == "1"}),
             ).distinct()
         return queryset
