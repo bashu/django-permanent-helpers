@@ -26,7 +26,7 @@ def restore_selected(modeladmin, request, queryset):
     if not modeladmin.has_delete_permission(request):
         raise PermissionDenied
 
-    assert hasattr(queryset, "restore")
+    assert hasattr(queryset, "restore")  # nosec B101
 
     # The changelist also shows active objects, there is nothing to restore in them
     queryset = queryset.exclude(
